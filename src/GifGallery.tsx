@@ -4,6 +4,7 @@ import './GifGallery.css'
 
 export default function GifGallery() {
   const [isTweetDialogOpen, setIsTweetDialogOpen] = useState(false)
+  const galleryRowCount = Math.ceil(gifs.length / 2)
 
   function downloadFile(src: string) {
     const a = document.createElement('a')
@@ -43,7 +44,10 @@ export default function GifGallery() {
           ツイートする
         </button>
       </div>
-      <div className="gif-gallery">
+      <div
+        className="gif-gallery"
+        style={{ gridTemplateRows: `repeat(${galleryRowCount}, minmax(0, 50vh)) auto` }}
+      >
         {gifs.map((name, idx) => (
           <div key={name} className="cell" data-index={idx}>
             <div className="media-wrap">

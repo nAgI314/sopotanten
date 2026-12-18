@@ -1,9 +1,30 @@
 import { gifs } from './gif-list'
 import './DisplayGallery.css'
 
+function CursorExperiment() {
+  return (
+    <div className="cursor-experiment">
+      <p className="cursor-experiment-text">
+        テキストカーソルにgifを表示する試みをしている
+      </p>
+      <video
+        className="cursor-experiment-video"
+        src="/video/text-cursor-gif.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        controls
+        preload="metadata"
+      />
+    </div>
+  )
+}
+
 export default function DisplayGallery() {
-  const leftGifs = gifs.slice(0, 2)
-  const rightGifs = gifs.slice(2, 4)
+  const leftCount = Math.ceil(gifs.length / 2)
+  const leftGifs = gifs.slice(0, leftCount)
+  const rightGifs = gifs.slice(leftCount)
 
   return (
     <div className="display-gallery">
@@ -20,6 +41,8 @@ export default function DisplayGallery() {
 
         <div className="cursor-lab">
           <h2 className="cursor-lab-title">そぽカーソルおためしエリア</h2>
+
+          <CursorExperiment />
 
           <div className="cursor-item">
             <div className="cursor-item-head">
@@ -89,6 +112,7 @@ export default function DisplayGallery() {
             </div>
           </div>
         ))}
+        <CursorExperiment />
       </div>
     </div>
   )
